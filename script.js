@@ -1,0 +1,186 @@
+/* =========================================================
+   Theme toggle (persisted in localStorage)
+   ========================================================= */
+const themeToggle = document.getElementById('themeToggle');
+const root = document.documentElement;
+
+function applyTheme(theme){
+    if(theme === 'light'){
+        root.classList.add('light');
+        themeToggle.innerHTML = '<i class="fa-solid fa-moon"></i>';
+    } else {
+        root.classList.remove('light');
+        themeToggle.innerHTML = '<i class="fa-solid fa-sun"></i>';
+    }
+}
+
+const savedTheme = localStorage.getItem('theme') || 'dark';
+applyTheme(savedTheme);
+
+themeToggle.addEventListener('click', () => {
+    const next = root.classList.contains('light') ? 'dark' : 'light';
+    localStorage.setItem('theme', next);
+    applyTheme(next);
+});
+
+/* =========================================================
+   Mobile nav toggle
+   ========================================================= */
+const navToggle = document.getElementById('navToggle');
+const navMenu = document.getElementById('navMenu');
+
+navToggle.addEventListener('click', () => {
+    const isOpen = navMenu.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', isOpen);
+});
+
+// Close mobile menu after tapping a nav link
+navMenu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+        navMenu.classList.remove('open');
+        navToggle.setAttribute('aria-expanded', false);
+    });
+});
+
+/* =========================================================
+   Hero terminal typewriter
+   ========================================================= */
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const terminalLines = [
+    { type: 'cmd', text: 'whoami' },
+    { type: 'out', text: '> Mei Qi — CS student, backend-leaning, security-curious' },
+    { type: 'cmd', text: 'cat focus.txt' },
+    { type: 'out', text: '> Java · Python · PHP · MySQL · Hadoop/Spark · REST APIs' },
+    { type: 'cmd', text: 'status --availability' },
+    { type: 'out', text: '> open to internships & junior SWE roles', success: true }
+];
+
+function renderStaticTerminal(container){
+    container.innerHTML = '';
+    terminalLines.forEach(line => {
+        const p = document.createElement('p');
+        if(line.type === 'cmd'){
+            p.innerHTML = `<span class="prompt">$</span> ${line.text}`;
+        } else {
+            p.className = line.success ? 'output success' : 'output';
+            p.textContent = line.text;
+        }
+        container.appendChild(p);
+    });
+}
+
+function typeLine(container, text, className, prefix, callback){
+    const p = document.createElement('p');
+    if(prefix){
+        p.innerHTML = `<span class="prompt">${prefix}</span> <span class="typed"></span>`;
+    } else {
+        p.className = className || '';
+        p.innerHTML = '<span class="typed"></span>';
+    }
+    container.appendChild(p);
+    const typedSpan = p.querySelector('.typed');
+
+    let i = 0;
+    const interval = setInterval(() => {
+        typedSpan.textContent += text.charAt(i);
+        i++;
+        if(i >= text.length){
+            clearInterval(interval);
+            if(callback) callback();
+        }
+    }, 28);
+}
+
+function runTypewriter(container){
+    container.innerHTML = '';
+    let index = 0;
+
+    function next(){
+        if(index >= terminalLines.length) return;
+        const line = terminalLines[index];
+        index++;
+
+        if(line.type === 'cmd'){
+            typeLine(container, line.text, null, '$', next);
+        } else {
+            typeLine(container, line.text, line.success ? 'output success' : 'output', null, next);
+        }
+    }
+
+    next();
+}
+
+const typewriterEl = document.getElementById('typewriter');
+if(typewriterEl){
+    if(prefersReducedMotion){
+        renderStaticTerminal(typewriterEl);
+    } else {
+        runTypewriter(typewriterEl);
+    }
+}
+
+/* =========================================================
+   Project filtering
+   ========================================================= */
+const filterButtons = document.querySelectorAll('.filter-btn');
+const projectCards = document.querySelectorAll('.project-card');
+
+filterButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const filter = btn.dataset.filter;
+
+        projectCards.forEach(card => {
+            const categories = card.dataset.category.split(' ');
+            const show = filter === 'all' || categories.includes(filter);
+            card.classList.toggle('hidden', !show);
+        });
+    });
+});
+
+/* =========================================================
+   Contact form
+   ========================================================= */
+const contactForm = document.getElementById('contactForm');
+const formStatus = document.getElementById('formStatus');
+
+if(contactForm){
+    contactForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        const actionUrl = contactForm.getAttribute('action');
+
+        // Placeholder action hasn't been replaced yet — guide the user instead of failing silently
+        if(!actionUrl || actionUrl.includes('your-form-id')){
+            formStatus.textContent = 'Connect this form to Formspree, EmailJS, or your own backend to start receiving messages.';
+            formStatus.style.color = 'var(--accent)';
+            return;
+        }
+
+        formStatus.textContent = 'Sending…';
+        formStatus.style.color = 'var(--text-muted)';
+
+        try {
+            const response = await fetch(actionUrl, {
+                method: 'POST',
+                headers: { 'Accept': 'application/json' },
+                body: new FormData(contactForm)
+            });
+
+            if(response.ok){
+                formStatus.textContent = 'Message sent — thanks for reaching out!';
+                formStatus.style.color = 'var(--success)';
+                contactForm.reset();
+            } else {
+                formStatus.textContent = 'Something went wrong. Please try again or email me directly.';
+                formStatus.style.color = 'var(--danger)';
+            }
+        } catch (err) {
+            formStatus.textContent = 'Something went wrong. Please try again or email me directly.';
+            formStatus.style.color = 'var(--danger)';
+        }
+    });
+}

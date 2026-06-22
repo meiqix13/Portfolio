@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mei Qi — Software Engineer</title>
+    <meta name="description" content="Portfolio of Mei Qi, a Computer Science student and aspiring software engineer focused on backend systems, databases, and security-minded web applications.">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <header class="site-header">
+        <nav class="nav">
+            <a href="#home" class="logo">mei<span class="accent-dot">.</span>qi</a>
+
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <div class="nav-menu" id="navMenu">
+                <ul>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#skills">Skills</a></li>
+                    <li><a href="#education">Education</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#certifications">Certifications</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+
+                <div class="nav-actions">
+                    <!-- Add a resume.pdf file next to index.html for this button to work -->
+                    <a href="resume.pdf" download class="btn btn-outline btn-small">
+                        <i class="fa-solid fa-arrow-down-to-line"></i> Résumé
+                    </a>
+
+                    <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark and light mode">
+                        <i class="fa-solid fa-sun"></i>
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- Hero -->
+        <section id="home" class="hero">
+            <div class="hero-grid">
+
+                <div class="hero-content">
+                    <p class="eyebrow"><span class="prompt">mei@career</span><span class="muted">:~$</span> ./introduce.sh</p>
+
+                    <h1>Mei Qi</h1>
+                    <h2>Software Engineer <span class="muted">(in training, not in theory)</span></h2>
+
+                    <p class="hero-tagline">
+                        Computer Science student building backend systems, web
+                        applications, and data pipelines — with a growing focus
+                        on writing code that's secure by default, not as an afterthought.
+                    </p>
+
+                    <div class="hero-actions">
+                        <a href="#projects" class="btn btn-primary">View Projects</a>
+                        <a href="resume.pdf" download class="btn btn-outline">
+                            <i class="fa-solid fa-arrow-down-to-line"></i> Download Résumé
+                        </a>
+                        <a href="#contact" class="btn btn-ghost">Get in Touch</a>
+                    </div>
+                </div>
+
+                <div class="hero-terminal" aria-hidden="false">
+                    <div class="terminal-window">
+                        <div class="terminal-titlebar">
+                            <span class="dot dot-red"></span>
+                            <span class="dot dot-yellow"></span>
+                            <span class="dot dot-green"></span>
+                            <span class="terminal-title">mei@career — zsh</span>
+                        </div>
+                        <div class="terminal-body" id="typewriter">
+                            <!-- Populated by script.js; static fallback below for no-JS / reduced motion -->
+                            <p><span class="prompt">$</span> whoami</p>
+                            <p class="output">&gt; Mei Qi — CS student, backend-leaning, security-curious</p>
+                            <p><span class="prompt">$</span> cat focus.txt</p>
+                            <p class="output">&gt; Java · Python · PHP · MySQL · Hadoop/Spark · REST APIs</p>
+                            <p><span class="prompt">$</span> status --availability</p>
+                            <p class="output success">&gt; open to internships &amp; junior SWE roles</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- About Me -->
+        <section id="about">
+            <p class="eyebrow center"><span class="prompt">mei@career</span><span class="muted">:~$</span> cat about.md</p>
+            <h2 class="section-title">About Me</h2>
+
+            <div class="about-grid">
+                <div class="about-text">
+                    <p>
+                        I'm a Computer Science student building toward a career as a
+                        software engineer, currently studying for my Bachelor's degree
+                        while working part-time. That balance has taught me as much
+                        about prioritizing and shipping under constraints as any course has.
+                    </p>
+                    <p>
+                        Most of my work sits at the intersection of <strong>backend
+                        development</strong>, <strong>databases</strong>, and
+                        <strong>web applications</strong> — and lately, <strong>cybersecurity</strong>,
+                        after spending time on hands-on labs that changed how I think
+                        about the code I write. I'm also exploring <strong>cloud computing</strong>
+                        and <strong>big data</strong> tooling like Hadoop and Spark.
+                    </p>
+                    <p>
+                        I'm currently looking for internship and junior software
+                        engineer opportunities where I can keep building real systems
+                        alongside people who'll push my standards higher.
+                    </p>
+                </div>
+
+                <div class="about-stats">
+                    <div class="stat-card">
+                        <span class="stat-number">3+</span>
+                        <span class="stat-label">Full-stack &amp; data projects</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">10</span>
+                        <span class="stat-label">Core technologies</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">Open</span>
+                        <span class="stat-label">To internships / junior roles</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills -->
+        <section id="skills">
+            <p class="eyebrow center"><span class="prompt">mei@career</span><span class="muted">:~$</span> ls ~/skills</p>
+            <h2 class="section-title">Skills</h2>
+
+            <div class="skills-columns">
+
+                <div class="skill-group">
+                    <h3><i class="fa-solid fa-code"></i> Languages</h3>
+                    <div class="skill-grid">
+                        <div class="skill-chip"><i class="fa-brands fa-java"></i> Java</div>
+                        <div class="skill-chip"><i class="fa-brands fa-python"></i> Python</div>
+                        <div class="skill-chip"><i class="fa-brands fa-php"></i> PHP</div>
+                        <div class="skill-chip"><i class="fa-brands fa-square-js"></i> JavaScript</div>
+                    </div>
+                </div>
+
+                <div class="skill-group">
+                    <h3><i class="fa-solid fa-globe"></i> Web</h3>
+                    <div class="skill-grid">
+                        <div class="skill-chip"><i class="fa-brands fa-html5"></i> HTML5</div>
+                        <div class="skill-chip"><i class="fa-brands fa-css3-alt"></i> CSS3</div>
+                        <div class="skill-chip"><i class="fa-solid fa-route"></i> REST APIs</div>
+                    </div>
+                </div>
+
+                <div class="skill-group">
+                    <h3><i class="fa-solid fa-database"></i> Data &amp; Backend</h3>
+                    <div class="skill-grid">
+                        <div class="skill-chip"><i class="fa-solid fa-database"></i> MySQL</div>
+                        <div class="skill-chip"><i class="fa-solid fa-server"></i> Hadoop</div>
+                        <div class="skill-chip"><i class="fa-solid fa-bolt"></i> Apache Spark</div>
+                    </div>
+                </div>
+
+                <div class="skill-group">
+                    <h3><i class="fa-solid fa-screwdriver-wrench"></i> Tools</h3>
+                    <div class="skill-grid">
+                        <div class="skill-chip"><i class="fa-brands fa-git-alt"></i> Git</div>
+                        <div class="skill-chip"><i class="fa-brands fa-github"></i> GitHub</div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Education -->
+        <section id="education">
+            <p class="eyebrow center"><span class="prompt">mei@career</span><span class="muted">:~$</span> cat education.log</p>
+            <h2 class="section-title">Education</h2>
+
+            <div class="timeline">
+
+                <!-- Replace with your real institution, dates and details -->
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-date">2023 — Present</span>
+                        <h3>Bachelor of Computer Science</h3>
+                        <p class="timeline-org">Your University Name</p>
+                        <p>
+                            Studying part-time alongside work. Coursework spans
+                            databases, web application development, distributed
+                            data processing, and security fundamentals.
+                        </p>
+                        <div class="tag-row">
+                            <span class="tag">Databases</span>
+                            <span class="tag">Distributed Systems</span>
+                            <span class="tag">Cybersecurity</span>
+                            <span class="tag">Web Development</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Duplicate this block for earlier education, e.g. a diploma or foundation programme -->
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-content">
+                        <span class="timeline-date">Add your earlier education</span>
+                        <h3>Diploma / Foundation Programme</h3>
+                        <p class="timeline-org">Your Institution Name</p>
+                        <p>Short description of relevant focus areas or achievements.</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Projects -->
+        <section id="projects">
+            <p class="eyebrow center"><span class="prompt">mei@career</span><span class="muted">:~$</span> ls ~/projects --filter</p>
+            <h2 class="section-title">Project Collection</h2>
+
+            <div class="filter-bar" role="group" aria-label="Filter projects by category">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="web">Web</button>
+                <button class="filter-btn" data-filter="backend">Backend</button>
+                <button class="filter-btn" data-filter="security">Security</button>
+                <button class="filter-btn" data-filter="bigdata">Big Data</button>
+            </div>
+
+            <div class="project-grid" id="projectGrid">
+
+                <!-- Project 1 -->
+                <article class="project-card" data-category="web backend">
+                    <div class="project-thumb">
+                        <i class="fa-solid fa-car-side"></i>
+                        <span>Add a screenshot: replace this block with an &lt;img&gt; tag</span>
+                    </div>
+                    <div class="project-body">
+                        <h3>Used Car Marketplace System</h3>
+                        <p>
+                            Full-stack platform allowing buyers and sellers to manage
+                            vehicle listings, recommendations, shortlisting, and transactions.
+                        </p>
+                        <div class="project-tags">
+                            <span class="tag">PHP</span>
+                            <span class="tag">JavaScript</span>
+                            <span class="tag">MySQL</span>
+                            <span class="tag">HTML/CSS</span>
+                        </div>
+                        <ul class="project-features">
+                            <li>Car recommendation &amp; filtered search</li>
+                            <li>Shortlist management</li>
+                            <li>User authentication &amp; seller listings</li>
+                        </ul>
+                        <div class="project-links">
+                            <!-- Replace with your actual repository URL -->
+                            <a href="https://github.com/yourusername/used-car-marketplace" target="_blank" rel="noopener">
+                                <i class="fa-brands fa-github"></i> Code
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Project 2 -->
+                <article class="project-card" data-category="bigdata backend">
+                    <div class="project-thumb">
+                        <i class="fa-solid fa-cloud-bolt"></i>
+                        <span>Add a screenshot: replace this block with an &lt;img&gt; tag</span>
+                    </div>
+                    <div class="project-body">
+                        <h3>Rainfall MapReduce Analysis</h3>
+                        <p>
+                            Hadoop MapReduce application that processes rainfall data
+                            and calculates total, maximum, and minimum rainfall per state.
+                        </p>
+                        <div class="project-tags">
+                            <span class="tag">Java</span>
+                            <span class="tag">Hadoop</span>
+                            <span class="tag">HDFS</span>
+                        </div>
+                        <ul class="project-features">
+                            <li>Custom Mapper / Reducer pipeline</li>
+                            <li>Aggregates totals, min &amp; max per state</li>
+                        </ul>
+                        <div class="project-links">
+                            <!-- Replace with your actual repository URL -->
+                            <a href="https://github.com/yourusername/rainfall-mapreduce" target="_blank" rel="noopener">
+                                <i class="fa-brands fa-github"></i> Code
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Project 3 -->
+                <article class="project-card" data-category="security">
+                    <div class="project-thumb">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        <span>Add a screenshot: replace this block with an &lt;img&gt; tag</span>
+                    </div>
+                    <div class="project-body">
+                        <h3>Cybersecurity Projects</h3>
+                        <p>
+                            Hands-on labs covering ARP spoofing, XSS cookie theft,
+                            and DVWA-based vulnerability practice, paired with
+                            security awareness training.
+                        </p>
+                        <div class="project-tags">
+                            <span class="tag">ARP Spoofing</span>
+                            <span class="tag">XSS</span>
+                            <span class="tag">DVWA</span>
+                        </div>
+                        <ul class="project-features">
+                            <li>Reproduced common attack techniques in a lab environment</li>
+                            <li>Documented findings &amp; mitigations</li>
+                        </ul>
+                        <div class="project-links">
+                            <!-- Replace with your actual repository URL -->
+                            <a href="https://github.com/yourusername/cybersecurity-labs" target="_blank" rel="noopener">
+                                <i class="fa-brands fa-github"></i> Code
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- Certifications -->
+        <section id="certifications">
+            <p class="eyebrow center"><span class="prompt">mei@career</span><span class="muted">:~$</span> cat certifications.txt</p>
+            <h2 class="section-title">Certifications</h2>
+
+            <div class="cert-grid">
+
+                <!-- Replace each card below with your real certifications -->
+                <div class="cert-card">
+                    <i class="fa-solid fa-certificate"></i>
+                    <div>
+                        <h3>Add your certification name</h3>
+                        <p class="cert-meta">Issuing organization · Year</p>
+                    </div>
+                </div>
+
+                <div class="cert-card">
+                    <i class="fa-solid fa-certificate"></i>
+                    <div>
+                        <h3>Add your certification name</h3>
+                        <p class="cert-meta">Issuing organization · Year</p>
+                    </div>
+                </div>
+
+                <div class="cert-card">
+                    <i class="fa-solid fa-certificate"></i>
+                    <div>
+                        <h3>Add your certification name</h3>
+                        <p class="cert-meta">Issuing organization · Year</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <section id="contact">
+            <p class="eyebrow center"><span class="prompt">mei@career</span><span class="muted">:~$</span> ./contact.sh</p>
+            <h2 class="section-title">Contact</h2>
+
+            <div class="contact-grid">
+
+                <div class="contact-info">
+                    <p>Open to internships, junior software engineer roles, and conversations about backend or security work.</p>
+
+                    <ul class="contact-list">
+                        <li><i class="fa-solid fa-envelope"></i> <a href="mailto:your-email@example.com">your-email@example.com</a></li>
+                        <li><i class="fa-brands fa-linkedin"></i> <a href="https://linkedin.com/in/yourprofile" target="_blank" rel="noopener">linkedin.com/in/yourprofile</a></li>
+                        <li><i class="fa-brands fa-github"></i> <a href="https://github.com/yourusername" target="_blank" rel="noopener">github.com/yourusername</a></li>
+                    </ul>
+                </div>
+
+                <!--
+                  This form has no backend yet. Connect the `action` below to a
+                  service like Formspree, EmailJS, or Getform, or wire it to your
+                  own backend, to receive submissions.
+                -->
+                <form class="contact-form" id="contactForm" action="https://formspree.io/f/your-form-id" method="POST">
+                    <div class="form-group">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Send Message</button>
+                    <p class="form-status" id="formStatus" role="status"></p>
+                </form>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 Mei Qi. Built from scratch, bugs and all.</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
