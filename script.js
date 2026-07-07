@@ -142,6 +142,17 @@ filterButtons.forEach(btn => {
 });
 
 /* =========================================================
+   Flip cards
+   ========================================================= */
+projectCards.forEach(card => {
+    card.addEventListener('click', (e) => {
+        // Don't flip if user clicked a link (e.g. GitHub)
+        if (e.target.closest('a')) return;
+        card.classList.toggle('flipped');
+    });
+});
+
+/* =========================================================
    Contact form
    ========================================================= */
 const contactForm = document.getElementById('contactForm');

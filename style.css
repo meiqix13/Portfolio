@@ -313,24 +313,25 @@ html.light .site-header{ background:rgba(246,244,239,0.85); }
    About
    ========================================================= */
 .about-grid{
-    display:grid;
-    grid-template-columns:1.4fr 1fr;
-    gap:50px;
-    align-items:start;
+    display: grid;
+    grid-template-columns: 1fr;   /* ← was 1.4fr 1fr */
+    gap: 30px;
 }
 .about-text p{ margin-bottom:16px; color:var(--text-muted); }
 .about-text strong{ color:var(--text); }
 
 .about-stats{
-    display:flex;
-    flex-direction:column;
-    gap:16px;
+    display: flex;
+    flex-direction: row;          /* ← was column, now side by side */
+    gap: 16px;
 }
+
 .stat-card{
-    background:var(--bg-card);
-    border:1px solid var(--border);
-    border-radius:var(--radius);
-    padding:18px 20px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    flex: 1;                      /* ← each card takes equal width */
 }
 .stat-number{
     display:block;
@@ -445,50 +446,132 @@ html.light .site-header{ background:rgba(246,244,239,0.85); }
 .filter-btn:hover{ color:var(--text); border-color:var(--accent); }
 .filter-btn.active{ background:var(--accent); color:#1A1206; border-color:var(--accent); }
 
+/* One card per row */
 .project-grid{
     display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
-    gap:28px;
+    grid-template-columns:1fr;
+    gap:32px;
 }
-.project-card{
-    background:var(--bg-card);
-    border:1px solid var(--border);
-    border-radius:var(--radius);
-    overflow:hidden;
-    display:flex;
-    flex-direction:column;
-    transition:transform 0.15s ease, box-shadow 0.15s ease;
-}
-.project-card:hover{ transform:translateY(-4px); box-shadow:var(--shadow); }
 .project-card.hidden{ display:none; }
 
+/* ---- Flip card wrapper ---- */
+.project-card{
+    perspective: 1200px;
+    cursor: pointer;
+    border-radius: var(--radius);
+}
+.project-card-inner{
+    position: relative;
+    width: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.55s cubic-bezier(0.45,0.05,0.55,0.95);
+    border-radius: var(--radius);
+}
+.project-card.flipped .project-card-inner{
+    transform: rotateY(180deg);
+}
+
+/* Front — natural height, image shows fully */
+.project-face{
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    background: var(--bg-card);
+    overflow: hidden;        /* ← add this back */
+    display: flex;
+    flex-direction: column;
+}
+
+/* Back — absolutely positioned so it overlays the front when flipped */
+.project-back{
+    position: absolute;
+    inset: 0;
+    transform: rotateY(180deg);
+    background: var(--bg-elevated);
+    justify-content: space-between;
+    overflow-y: auto;
+}
+
 .project-thumb{
-    height:160px;
-    border-bottom:1px dashed var(--border);
+    border-bottom: 1px dashed var(--border);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: var(--text-muted);
+    background: repeating-linear-gradient(45deg, transparent, transparent 10px, var(--bg-elevated) 10px, var(--bg-elevated) 20px);
+    text-align: center;
+    padding: 10px;
+    min-height: 180px;
+}
+.project-thumb i{ font-size: 36px; color: var(--accent); }
+.project-thumb img{ width: 100%; height: auto; display: block; }
+.project-thumb:has(img){ background: none; padding: 0; gap: 0; min-height: 0; }
+
+.project-front-body{
+    padding:22px;
     display:flex;
     flex-direction:column;
-    align-items:center;
-    justify-content:center;
-    gap:8px;
-    color:var(--text-muted);
-    background:
-        repeating-linear-gradient(45deg, transparent, transparent 10px, var(--bg-elevated) 10px, var(--bg-elevated) 20px);
-    text-align:center;
-    padding:10px;
+    gap:12px;
 }
-.project-thumb i{ font-size:28px; color:var(--accent); }
-.project-thumb span{ font-size:11px; max-width:220px; }
+.project-front-body h3{ font-size:20px; }
 
-.project-body{ padding:22px; display:flex; flex-direction:column; gap:12px; flex:1; }
-.project-body h3{ font-size:18px; }
-.project-body p{ color:var(--text-muted); font-size:14px; }
+.project-flip-hint{
+    margin-top:auto;
+    padding:14px 22px;
+    font-family:var(--font-mono);
+    font-size:12px;
+    color:var(--text-muted);
+    border-top:1px solid var(--border);
+    display:flex;
+    align-items:center;
+    gap:6px;
+}
+.project-flip-hint i{ color:var(--accent); }
 
+/* ---- Back face ---- */
+.project-back{
+    transform:rotateY(180deg);
+    background:var(--bg-elevated);
+    justify-content:space-between;
+}
+.project-back-body{
+    padding:28px;
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+    flex:1;
+    overflow-y:auto;
+}
+.project-back-body h3{ font-size:20px; margin-bottom:4px; }
+.project-back-body p{ color:var(--text-muted); font-size:14px; line-height:1.7; }
+
+.project-back-footer{
+    padding:16px 28px;
+    border-top:1px solid var(--border);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+.project-back-footer .back-hint{
+    font-family:var(--font-mono);
+    font-size:12px;
+    color:var(--text-muted);
+    display:flex;
+    align-items:center;
+    gap:6px;
+}
+.project-back-footer .back-hint i{ color:var(--accent); }
+
+/* ---- Shared tag/feature styles ---- */
 .project-tags{ display:flex; flex-wrap:wrap; gap:8px; }
 
-.project-features{ list-style:none; font-size:13px; color:var(--text-muted); display:flex; flex-direction:column; gap:6px; }
+.project-features{ list-style:none; font-size:13px; color:var(--text-muted); display:flex; flex-direction:column; gap:8px; }
 .project-features li::before{ content:"›"; color:var(--accent); margin-right:8px; }
 
-.project-links{ margin-top:auto; display:flex; gap:14px; padding-top:8px; }
+.project-links{ display:flex; gap:14px; }
 .project-links a{ font-size:14px; font-weight:600; display:flex; align-items:center; gap:6px; }
 
 /* =========================================================
