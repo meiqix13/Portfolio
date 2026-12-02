@@ -1,6 +1,9 @@
 /* =========================================================
-   Theme toggle (persisted in localStorage)
+   Theme toggle
    ========================================================= */
+const themeToggle = document.getElementById('themeToggle');
+const root = document.documentElement;
+
 function applyTheme(theme){
     if(theme === 'dark'){
         root.classList.add('dark');
@@ -143,13 +146,35 @@ filterButtons.forEach(btn => {
 });
 
 /* =========================================================
-   Flip cards
+   Flip cards (click anywhere on the card, or Enter / Space)
    ========================================================= */
 projectCards.forEach(card => {
+    const front = card.querySelector('.project-front');
+    const back = card.querySelector('.project-back');
+
+    // Only the visible face can be tabbed to or read by screen readers
+    function setFlipped(flipped){
+        card.classList.toggle('flipped', flipped);
+        front.inert = flipped;
+        back.inert = !flipped;
+        card.setAttribute('aria-label', flipped ? 'Project details. Press to flip back' : 'Project card. Press to see details');
+    }
+
+    card.tabIndex = 0;
+    setFlipped(false);
+
     card.addEventListener('click', (e) => {
         // Don't flip if user clicked a link (e.g. GitHub)
         if (e.target.closest('a')) return;
-        card.classList.toggle('flipped');
+        setFlipped(!card.classList.contains('flipped'));
+    });
+
+    card.addEventListener('keydown', (e) => {
+        if (e.target !== card) return;
+        if (e.key === 'Enter' || e.key === ' '){
+            e.preventDefault();
+            setFlipped(!card.classList.contains('flipped'));
+        }
     });
 });
 
