@@ -405,7 +405,8 @@ html.dark .skill-chip i{ color:var(--yellow); }
 .project-back{ transform:rotateY(180deg); }
 
 .project-thumb{
-    height:10.625rem;
+    aspect-ratio:16 / 10;      /* bigger, consistent screenshot area on every card */
+    width:100%;
     flex-shrink:0;
     display:flex;
     align-items:center;
