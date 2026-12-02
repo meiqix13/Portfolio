@@ -1,25 +1,23 @@
 /* =========================================================
    Theme toggle (persisted in localStorage)
    ========================================================= */
-const themeToggle = document.getElementById('themeToggle');
-const root = document.documentElement;
-
 function applyTheme(theme){
-    if(theme === 'light'){
-        root.classList.add('light');
-        themeToggle.innerHTML = '<i class="fa-solid fa-moon"></i>';
-    } else {
-        root.classList.remove('light');
+    if(theme === 'dark'){
+        root.classList.add('dark');
         themeToggle.innerHTML = '<i class="fa-solid fa-sun"></i>';
+    } else {
+        root.classList.remove('dark');
+        themeToggle.innerHTML = '<i class="fa-solid fa-moon"></i>';
     }
 }
 
-const savedTheme = localStorage.getItem('theme') || 'dark';
+let savedTheme = 'light';
+try { savedTheme = localStorage.getItem('theme') || 'light'; } catch(e) {}
 applyTheme(savedTheme);
 
 themeToggle.addEventListener('click', () => {
-    const next = root.classList.contains('light') ? 'dark' : 'light';
-    localStorage.setItem('theme', next);
+    const next = root.classList.contains('dark') ? 'light' : 'dark';
+    try { localStorage.setItem('theme', next); } catch(e) {}
     applyTheme(next);
 });
 
@@ -49,11 +47,14 @@ const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)
 
 const terminalLines = [
     { type: 'cmd', text: 'whoami' },
-    { type: 'out', text: '> Mei Qi — CS student, backend-leaning, security-curious' },
+    { type: 'out', text: '> Mei Qi — Computer Science graduate,' },
+    { type: 'out', text: '> backend-focused, security-minded' },
+
     { type: 'cmd', text: 'cat focus.txt' },
     { type: 'out', text: '> Java · Python · PHP · MySQL · Hadoop/Spark · REST APIs' },
+
     { type: 'cmd', text: 'status --availability' },
-    { type: 'out', text: '> open to internships & junior SWE roles', success: true }
+    { type: 'out', text: '> seeking opportunities in backend development & software engineering', success: true }
 ];
 
 function renderStaticTerminal(container){
