@@ -1,5 +1,5 @@
 /* =========================================================
-   Theme toggle
+   Theme toggle (persisted in localStorage)
    ========================================================= */
 const themeToggle = document.getElementById('themeToggle');
 const root = document.documentElement;
@@ -146,7 +146,69 @@ filterButtons.forEach(btn => {
 });
 
 /* =========================================================
-   Flip cards (click anywhere on the card, or Enter / Space)
+   Image carousel (arrows + dots appear when a card has 2+ images)
+   ========================================================= */
+let lastCarouselAction = 0;   // stops a swipe/tap on the carousel from also flipping the card
+
+document.querySelectorAll('.project-stage').forEach(stage => {
+    const slides = Array.from(stage.querySelectorAll('.slide'));
+    if(slides.length < 2) return;
+
+    let current = Math.max(0, slides.findIndex(s => s.classList.contains('active')));
+
+    const prev = document.createElement('button');
+    prev.type = 'button';
+    prev.className = 'carousel-btn carousel-prev';
+    prev.setAttribute('aria-label', 'Previous image');
+    prev.innerHTML = '<i class="fa-solid fa-chevron-left"></i>';
+
+    const next = document.createElement('button');
+    next.type = 'button';
+    next.className = 'carousel-btn carousel-next';
+    next.setAttribute('aria-label', 'Next image');
+    next.innerHTML = '<i class="fa-solid fa-chevron-right"></i>';
+
+    const dotsWrap = document.createElement('div');
+    dotsWrap.className = 'carousel-dots';
+    const dots = slides.map((_, i) => {
+        const d = document.createElement('button');
+        d.type = 'button';
+        d.className = 'carousel-dot';
+        d.setAttribute('aria-label', `Show image ${i + 1} of ${slides.length}`);
+        d.addEventListener('click', () => show(i));
+        dotsWrap.appendChild(d);
+        return d;
+    });
+
+    function show(n){
+        current = (n + slides.length) % slides.length;
+        slides.forEach((s, i) => s.classList.toggle('active', i === current));
+        dots.forEach((d, i) => {
+            d.classList.toggle('active', i === current);
+            d.setAttribute('aria-current', i === current ? 'true' : 'false');
+        });
+        lastCarouselAction = Date.now();
+    }
+
+    prev.addEventListener('click', () => show(current - 1));
+    next.addEventListener('click', () => show(current + 1));
+
+    // Swipe on touch screens
+    let startX = null;
+    stage.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, { passive: true });
+    stage.addEventListener('touchend', e => {
+        if(startX === null) return;
+        const dx = e.changedTouches[0].clientX - startX;
+        startX = null;
+        if(Math.abs(dx) > 40) show(dx < 0 ? current + 1 : current - 1);
+    });
+
+    stage.append(prev, next, dotsWrap);
+    show(current);
+});
+
+/* =========================================================
+   Flip cards (click the card, or press Enter / Space on it)
    ========================================================= */
 projectCards.forEach(card => {
     const front = card.querySelector('.project-front');
@@ -164,8 +226,9 @@ projectCards.forEach(card => {
     setFlipped(false);
 
     card.addEventListener('click', (e) => {
-        // Don't flip if user clicked a link (e.g. GitHub)
-        if (e.target.closest('a')) return;
+        // Links, carousel controls and the scrolling text area never flip the card
+        if (e.target.closest('a, .carousel-btn, .carousel-dots, .project-back-body')) return;
+        if (Date.now() - lastCarouselAction < 400) return;
         setFlipped(!card.classList.contains('flipped'));
     });
 

@@ -346,9 +346,8 @@ html.dark .skill-chip i{ color:var(--yellow); }
 
 /* =========================================================
    Projects (blue band) + flip cards
-   Card height is NOT fixed: front and back share one grid cell,
-   so each card is as tall as its longer face and rows stay even
-   at any zoom level or screen size.
+   Front: image carousel + title.  Back: details that scroll.
+   The card has a fixed shape, so long text scrolls inside it.
    ========================================================= */
 .filter-bar{ display:flex; justify-content:center; flex-wrap:wrap; gap:0.625rem; margin-bottom:2.75rem; }
 .filter-btn{
@@ -368,31 +367,36 @@ html.dark .skill-chip i{ color:var(--yellow); }
 
 .project-grid{
     display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(min(100%,18.75rem),1fr));
+    grid-template-columns:repeat(auto-fit,minmax(min(100%,26rem),1fr));
     gap:1.875rem;
 }
 
 .project-card{
-    display:grid;                 /* lets the inner box stretch to the row height */
+    position:relative;
+    aspect-ratio:4 / 3;
+    min-height:26rem;
     perspective:100rem;
     cursor:pointer;
     border-radius:var(--radius);
 }
 .project-card.hidden{ display:none; }
-.project-card:focus-visible{ outline:3px solid var(--yellow); outline-offset:0.25rem; }
+.project-card:focus-visible{ outline:3px solid var(--yellow); outline-offset:4px; }
 
 .project-card-inner{
-    display:grid;                 /* both faces sit in the same cell */
+    position:relative;
+    width:100%;
+    height:100%;
     transition:transform 0.6s cubic-bezier(.4,.2,.2,1);
     transform-style:preserve-3d;
 }
 .project-card.flipped .project-card-inner{ transform:rotateY(180deg); }
 
 .project-face{
-    grid-area:1 / 1;
+    position:absolute;
+    inset:0;
     display:flex;
     flex-direction:column;
-    min-width:0;
+    min-height:0;
     background:var(--card-bg);
     color:var(--card-text);
     border-radius:var(--radius);
@@ -404,34 +408,82 @@ html.dark .skill-chip i{ color:var(--yellow); }
 }
 .project-back{ transform:rotateY(180deg); }
 
-.project-thumb{
-    aspect-ratio:16 / 10;      /* bigger, consistent screenshot area on every card */
+/* ---------- Front: image stage (never cropped) ---------- */
+.project-stage{
+    position:relative;
+    flex:1;
+    min-height:0;
+    background:var(--blue-night);
+    overflow:hidden;
+}
+.project-stage .slide{
+    position:absolute;
+    inset:0;
     width:100%;
-    flex-shrink:0;
+    height:100%;
+    object-fit:contain;          /* whole image always visible, no cropping */
+    opacity:0;
+    transition:opacity 0.35s ease;
+}
+.project-stage .slide.active{ opacity:1; }
+
+.project-stage.no-image{
     display:flex;
     align-items:center;
     justify-content:center;
     background:repeating-linear-gradient(45deg, var(--tag-bg), var(--tag-bg) 0.75rem, transparent 0.75rem, transparent 1.5rem);
-    border-bottom:1px solid var(--card-border);
-    overflow:hidden;
 }
-.project-thumb i{ font-size:2.75rem; color:var(--blue); }
-html.dark .project-thumb i{ color:var(--yellow); }
-.project-thumb img{ width:100%; height:100%; object-fit:cover; object-position:top; display:block; }
+.project-stage.no-image i{ font-size:3.5rem; color:var(--blue); }
+html.dark .project-stage.no-image i{ color:var(--yellow); }
 
-.project-front-body,
-.project-back-body{ padding:1.25rem 1.375rem 0.75rem; display:flex; flex-direction:column; gap:0.75rem; flex:1; }
-.project-back-body{ padding-top:1.375rem; }
+/* Carousel controls (added by script.js when a card has 2+ images) */
+.carousel-btn{
+    position:absolute;
+    top:50%;
+    transform:translateY(-50%);
+    z-index:2;
+    width:2.25rem;
+    height:2.25rem;
+    border-radius:50%;
+    border:none;
+    background:rgba(255,255,255,0.92);
+    color:var(--ink);
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    box-shadow:0 2px 8px rgba(0,0,0,0.3);
+    transition:background 0.15s ease;
+}
+.carousel-btn:hover{ background:var(--yellow); }
+.carousel-prev{ left:0.625rem; }
+.carousel-next{ right:0.625rem; }
 
+.carousel-dots{
+    position:absolute;
+    bottom:0.625rem;
+    left:50%;
+    transform:translateX(-50%);
+    z-index:2;
+    display:flex;
+    gap:0.5rem;
+    padding:0.375rem 0.625rem;
+    border-radius:1rem;
+    background:rgba(8,42,107,0.65);
+}
+.carousel-dot{
+    width:0.625rem;
+    height:0.625rem;
+    padding:0;
+    border-radius:50%;
+    border:2px solid #fff;
+    background:transparent;
+    cursor:pointer;
+}
+.carousel-dot.active{ background:var(--yellow); border-color:var(--yellow); }
+
+.project-front-body{ flex-shrink:0; padding:0.875rem 1.5rem 0; }
 .project-face h3{ font-size:1.25rem; color:var(--card-text); }
-.project-back-body h3:not(:first-child){ font-size:0.875rem; color:var(--tag-text); text-transform:uppercase; letter-spacing:0.06em; }
-.project-face p{ color:var(--card-muted); font-size:0.875rem; }
-.project-tags{ display:flex; flex-wrap:wrap; gap:0.5rem; }
-
-.project-features{ list-style:none; font-size:0.8125rem; color:var(--card-muted); display:flex; flex-direction:column; gap:0.375rem; }
-.project-features li::before{ content:"›"; color:var(--blue); font-weight:800; margin-right:0.5rem; }
-html.dark .project-features li::before{ color:var(--yellow); }
-
 .project-flip-hint,
 .back-hint{
     display:inline-flex;
@@ -441,13 +493,35 @@ html.dark .project-features li::before{ color:var(--yellow); }
     font-weight:700;
     color:var(--link);
 }
-.project-flip-hint{ margin:auto 1.375rem 1.25rem; padding-top:0.75rem; }
+.project-flip-hint{ margin:0.375rem 0 1rem; }
 .project-card:hover .project-flip-hint,
 .project-card:hover .back-hint{ text-decoration:underline; }
 
+/* ---------- Back: scrollable details ---------- */
+.project-back-body{
+    flex:1;
+    min-height:0;
+    overflow-y:auto;
+    overscroll-behavior:contain;
+    padding:1.25rem 1.5rem 1rem;
+    display:flex;
+    flex-direction:column;
+    gap:0.75rem;
+    cursor:auto;
+    scrollbar-width:thin;
+    scrollbar-color:var(--blue) transparent;
+}
+.project-back-body h4{ font-size:0.8125rem; color:var(--tag-text); text-transform:uppercase; letter-spacing:0.06em; margin-top:0.25rem; }
+.project-face p{ color:var(--card-muted); font-size:0.875rem; }
+.project-tags{ display:flex; flex-wrap:wrap; gap:0.5rem; }
+
+.project-features{ list-style:none; font-size:0.8125rem; color:var(--card-muted); display:flex; flex-direction:column; gap:0.375rem; }
+.project-features li::before{ content:"\203A"; color:var(--blue); font-weight:800; margin-right:0.5rem; }
+html.dark .project-features li::before{ color:var(--yellow); }
+
 .project-back-footer{
-    margin:0 1.375rem 1.25rem;
-    padding-top:0.875rem;
+    flex-shrink:0;
+    padding:0.875rem 1.5rem 1.125rem;
     border-top:1px solid var(--card-border);
     display:flex;
     align-items:center;

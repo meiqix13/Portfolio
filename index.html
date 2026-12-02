@@ -33,7 +33,7 @@
                     <li><a href="#skills">Skills</a></li>
                     <li><a href="#education">Education</a></li>
                     <li><a href="#projects">Projects</a></li>
-                <!--    <li><a href="#certifications">Certifications</a></li> -->
+                <!--    <li><a href="#certifications">Certifications</a></li>-->
                     <li><a href="#contact">Contact</a></li>
                 </ul>
 
@@ -255,15 +255,25 @@
 
             <div class="project-grid" id="projectGrid">
 
-                <!-- Project 1 -->
                 <article class="project-card" data-category="web backend">
                     <div class="project-card-inner">
-                        <!-- Front -->
+
+                        <!-- FRONT: image(s) + title -->
                         <div class="project-face project-front">
-                            <div class="project-thumb">
-                                <img src="images/PA-Allocation.png" alt="Smart Allocation Engine screenshot">
+                            <div class="project-stage">
+                                <img class="slide active" src="images/PA-Allocation.png" alt="Smart Allocation Engine screenshot 1">
+                                <!-- To add more screenshots, copy the line above and change the file name.
+                                     Arrows and dots appear automatically when there is more than one image. -->
                             </div>
                             <div class="project-front-body">
+                                <h3>Smart Allocation Engine</h3>
+                                <span class="project-flip-hint"><i class="fa-solid fa-rotate"></i> Click to see my contributions</span>
+                            </div>
+                        </div>
+
+                        <!-- BACK: all the details (scrolls if long) -->
+                        <div class="project-face project-back">
+                            <div class="project-back-body">
                                 <h3>Smart Allocation Engine</h3>
                                 <div class="project-tags">
                                     <span class="tag">Flask</span>
@@ -271,29 +281,14 @@
                                     <span class="tag">PostgreSQL</span>
                                     <span class="tag">HTML/CSS</span>
                                 </div>
+                                <p>ProjectFlow is a full-stack web application that automates the allocation of university final-year projects through a preference-based matching engine. Built with React, Flask, and PostgreSQL, it supports eight user roles with dedicated dashboards for project management, workload monitoring, automated email notifications, and subscription management. The system streamlines the entire project allocation workflow while reducing manual administrative effort.</p>
+                                <h4>Key features</h4>
                                 <ul class="project-features">
                                     <li>Preference-based project allocation engine</li>
                                     <li>Role-based access for 8 user types</li>
                                     <li>Email notifications &amp; workload monitoring</li>
                                 </ul>
-                            </div>
-                            <div class="project-flip-hint">
-                                <i class="fa-solid fa-rotate"></i> Click to see my contributions
-                            </div>
-                        </div>
-                        <!-- Back -->
-                        <div class="project-face project-back">
-                            <div class="project-back-body">
-                                <h3>Smart Allocation Engine</h3>
-                                <p>
-                                    ProjectFlow is a full-stack web application that automates the allocation of university final-year projects
-                                    through a preference-based matching engine. Built with React, Flask, and PostgreSQL,
-                                    it supports eight user roles with dedicated dashboards for project management, workload monitoring,
-                                    automated email notifications, and subscription management.
-                                    The system streamlines the entire project allocation workflow while reducing manual administrative effort.
-                                </p>
-                                <br>
-                                <h3>My Contributions</h3>
+                                <h4>My Contributions</h4>
                                 <ul class="project-features">
                                     <li>Contributed to system concept design and feature planning</li>
                                     <li>Created system diagrams and technical documentation</li>
@@ -304,25 +299,32 @@
                             </div>
                             <div class="project-back-footer">
                                 <div class="project-links">
-                                    <a href="https://github.com/meiqix13/ProjectFlow.git" target="_blank" rel="noopener">
-                                        <i class="fa-brands fa-github"></i> Code
-                                    </a>
+                                    <a href="https://github.com/meiqix13/ProjectFlow.git" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> Code</a>
                                 </div>
                                 <span class="back-hint"><i class="fa-solid fa-rotate"></i> Click to flip back</span>
                             </div>
                         </div>
+
                     </div>
                 </article>
 
-                <!-- Project 2 -->
                 <article class="project-card" data-category="web backend">
                     <div class="project-card-inner">
-                        <!-- Front -->
+
+                        <!-- FRONT: image(s) + title -->
                         <div class="project-face project-front">
-                            <div class="project-thumb">
+                            <div class="project-stage no-image">
                                 <i class="fa-solid fa-car-side"></i>
                             </div>
                             <div class="project-front-body">
+                                <h3>Electric Car Rental System</h3>
+                                <span class="project-flip-hint"><i class="fa-solid fa-rotate"></i> Click to see details</span>
+                            </div>
+                        </div>
+
+                        <!-- BACK: all the details (scrolls if long) -->
+                        <div class="project-face project-back">
+                            <div class="project-back-body">
                                 <h3>Electric Car Rental System</h3>
                                 <div class="project-tags">
                                     <span class="tag">PHP</span>
@@ -330,19 +332,8 @@
                                     <span class="tag">MySQL</span>
                                     <span class="tag">HTML/CSS</span>
                                 </div>
-                            </div>
-                            <div class="project-flip-hint">
-                                <i class="fa-solid fa-rotate"></i> Click to see details
-                            </div>
-                        </div>
-                        <!-- Back -->
-                        <div class="project-face project-back">
-                            <div class="project-back-body">
-                                <h3>Electric Car Rental System</h3>
-                                <p>
-                                    Full-stack platform allowing buyers and sellers to manage
-                                    vehicle listings, recommendations, shortlisting, and transactions.
-                                </p>
+                                <p>Full-stack platform allowing buyers and sellers to manage vehicle listings, recommendations, shortlisting, and transactions.</p>
+                                <h4>Key features</h4>
                                 <ul class="project-features">
                                     <li>Car recommendation &amp; filtered search</li>
                                     <li>Shortlist management</li>
@@ -351,44 +342,40 @@
                             </div>
                             <div class="project-back-footer">
                                 <div class="project-links">
-                                    <a href="https://github.com/yourusername/used-car-marketplace" target="_blank" rel="noopener">
-                                        <i class="fa-brands fa-github"></i> Code
-                                    </a>
+                                    <a href="https://github.com/yourusername/used-car-marketplace" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> Code</a>
                                 </div>
                                 <span class="back-hint"><i class="fa-solid fa-rotate"></i> Click to flip back</span>
                             </div>
                         </div>
+
                     </div>
                 </article>
 
-                <!-- Project 3 -->
                 <article class="project-card" data-category="bigdata backend">
                     <div class="project-card-inner">
-                        <!-- Front -->
+
+                        <!-- FRONT: image(s) + title -->
                         <div class="project-face project-front">
-                            <div class="project-thumb">
+                            <div class="project-stage no-image">
                                 <i class="fa-solid fa-cloud-bolt"></i>
                             </div>
                             <div class="project-front-body">
+                                <h3>Rainfall MapReduce Analysis</h3>
+                                <span class="project-flip-hint"><i class="fa-solid fa-rotate"></i> Click to see details</span>
+                            </div>
+                        </div>
+
+                        <!-- BACK: all the details (scrolls if long) -->
+                        <div class="project-face project-back">
+                            <div class="project-back-body">
                                 <h3>Rainfall MapReduce Analysis</h3>
                                 <div class="project-tags">
                                     <span class="tag">Java</span>
                                     <span class="tag">Hadoop</span>
                                     <span class="tag">HDFS</span>
                                 </div>
-                            </div>
-                            <div class="project-flip-hint">
-                                <i class="fa-solid fa-rotate"></i> Click to see details
-                            </div>
-                        </div>
-                        <!-- Back -->
-                        <div class="project-face project-back">
-                            <div class="project-back-body">
-                                <h3>Rainfall MapReduce Analysis</h3>
-                                <p>
-                                    Hadoop MapReduce application that processes rainfall data
-                                    and calculates total, maximum, and minimum rainfall per state.
-                                </p>
+                                <p>Hadoop MapReduce application that processes rainfall data and calculates total, maximum, and minimum rainfall per state.</p>
+                                <h4>Key features</h4>
                                 <ul class="project-features">
                                     <li>Custom Mapper / Reducer pipeline</li>
                                     <li>Aggregates totals, min &amp; max per state</li>
@@ -396,45 +383,40 @@
                             </div>
                             <div class="project-back-footer">
                                 <div class="project-links">
-                                    <a href="https://github.com/yourusername/rainfall-mapreduce" target="_blank" rel="noopener">
-                                        <i class="fa-brands fa-github"></i> Code
-                                    </a>
+                                    <a href="https://github.com/yourusername/rainfall-mapreduce" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> Code</a>
                                 </div>
                                 <span class="back-hint"><i class="fa-solid fa-rotate"></i> Click to flip back</span>
                             </div>
                         </div>
+
                     </div>
                 </article>
 
-                <!-- Project 4 -->
                 <article class="project-card" data-category="security">
                     <div class="project-card-inner">
-                        <!-- Front -->
+
+                        <!-- FRONT: image(s) + title -->
                         <div class="project-face project-front">
-                            <div class="project-thumb">
+                            <div class="project-stage no-image">
                                 <i class="fa-solid fa-shield-halved"></i>
                             </div>
                             <div class="project-front-body">
+                                <h3>Cybersecurity Projects</h3>
+                                <span class="project-flip-hint"><i class="fa-solid fa-rotate"></i> Click to see details</span>
+                            </div>
+                        </div>
+
+                        <!-- BACK: all the details (scrolls if long) -->
+                        <div class="project-face project-back">
+                            <div class="project-back-body">
                                 <h3>Cybersecurity Projects</h3>
                                 <div class="project-tags">
                                     <span class="tag">ARP Spoofing</span>
                                     <span class="tag">XSS</span>
                                     <span class="tag">DVWA</span>
                                 </div>
-                            </div>
-                            <div class="project-flip-hint">
-                                <i class="fa-solid fa-rotate"></i> Click to see details
-                            </div>
-                        </div>
-                        <!-- Back -->
-                        <div class="project-face project-back">
-                            <div class="project-back-body">
-                                <h3>Cybersecurity Projects</h3>
-                                <p>
-                                    Hands-on labs covering ARP spoofing, XSS cookie theft,
-                                    and DVWA-based vulnerability practice, paired with
-                                    security awareness training.
-                                </p>
+                                <p>Hands-on labs covering ARP spoofing, XSS cookie theft, and DVWA-based vulnerability practice, paired with security awareness training.</p>
+                                <h4>Key features</h4>
                                 <ul class="project-features">
                                     <li>Reproduced common attack techniques in a lab environment</li>
                                     <li>Documented findings &amp; mitigations</li>
@@ -442,20 +424,19 @@
                             </div>
                             <div class="project-back-footer">
                                 <div class="project-links">
-                                    <a href="https://github.com/yourusername/cybersecurity-labs" target="_blank" rel="noopener">
-                                        <i class="fa-brands fa-github"></i> Code
-                                    </a>
+                                    <a href="https://github.com/yourusername/cybersecurity-labs" target="_blank" rel="noopener"><i class="fa-brands fa-github"></i> Code</a>
                                 </div>
                                 <span class="back-hint"><i class="fa-solid fa-rotate"></i> Click to flip back</span>
                             </div>
                         </div>
+
                     </div>
                 </article>
 
             </div>
         </section>
-<!--
-         Certifications 
+
+        <!-- Certifications 
         <section id="certifications" class="band-white">
             <p class="eyebrow center"><span class="prompt">mei@career</span><span class="muted">:~$</span> cat certifications.txt</p>
             <h2 class="section-title">Certifications</h2>
@@ -488,8 +469,7 @@
 
             </div>
         </section>
-    -->
-
+-->
         <!-- Contact -->
         <section id="contact" class="band-yellow">
             <p class="eyebrow center"><span class="prompt">mei@career</span><span class="muted">:~$</span> ./contact.sh</p>
