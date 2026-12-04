@@ -51,10 +51,10 @@ const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)
 const terminalLines = [
     { type: 'cmd', text: 'whoami' },
     { type: 'out', text: '> Mei Qi — Computer Science graduate,' },
-    { type: 'out', text: '> backend-focused, security-minded' },
+    { type: 'out', text: '> more on front-end' },
 
     { type: 'cmd', text: 'cat focus.txt' },
-    { type: 'out', text: '> Java · Python · PHP · MySQL · Hadoop/Spark · REST APIs' },
+    { type: 'out', text: '> Java · Python · MySQL · Hadoop/Spark · REST APIs' },
 
     { type: 'cmd', text: 'status --availability' },
     { type: 'out', text: '> seeking opportunities in backend development & software engineering', success: true }
@@ -181,14 +181,22 @@ document.querySelectorAll('.project-stage').forEach(stage => {
     });
 
     function show(n){
-        current = (n + slides.length) % slides.length;
-        slides.forEach((s, i) => s.classList.toggle('active', i === current));
-        dots.forEach((d, i) => {
-            d.classList.toggle('active', i === current);
-            d.setAttribute('aria-current', i === current ? 'true' : 'false');
-        });
-        lastCarouselAction = Date.now();
-    }
+    current = (n + slides.length) % slides.length;
+
+    slides.forEach((s, i) => {
+        s.classList.toggle('active', i === current);
+    });
+
+    // Update tooltip according to the current image
+    stage.title = slides[current].dataset.title || '';
+
+    dots.forEach((d, i) => {
+        d.classList.toggle('active', i === current);
+        d.setAttribute('aria-current', i === current ? 'true' : 'false');
+    });
+
+    lastCarouselAction = Date.now();
+}
 
     prev.addEventListener('click', () => show(current - 1));
     next.addEventListener('click', () => show(current + 1));

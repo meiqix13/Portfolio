@@ -374,6 +374,8 @@ html.dark .skill-chip i{ color:var(--yellow); }
 .project-card{
     position:relative;
     aspect-ratio:4 / 3;
+    width:100%;
+    min-width:0;
     min-height:26rem;
     perspective:100rem;
     cursor:pointer;
@@ -425,7 +427,10 @@ html.dark .skill-chip i{ color:var(--yellow); }
     opacity:0;
     transition:opacity 0.35s ease;
 }
-.project-stage .slide.active{ opacity:1; }
+.project-stage .slide.active {
+    opacity: 1;
+    pointer-events:auto;
+}
 
 .project-stage.no-image{
     display:flex;
